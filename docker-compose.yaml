@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: studentdb
+      MYSQL_USER: devops
+      MYSQL_PASSWORD: devops123
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    networks:
+      - devops-network
+
+  adminer:
+    image: adminer
+    container_name: adminer-ui
+
+    ports:
+      - "8084:8080"
+
+    depends_on:
+      - mysql-db
+
+    networks:
+      - devops-network
+
+volumes:
+  mysql_data:
+
+networks:
+  devops-network:
